@@ -1,3 +1,14 @@
+// =========================================
+// CONTACT SETTINGS: edit these two lines
+// =========================================
+const CONTACT = {
+    // WhatsApp number with country code, digits only (e.g. "8801712345678").
+    // Leave empty until the real number is added.
+    whatsappNumber: "",
+    // Message that is pre-typed when someone opens the chat.
+    whatsappMessage: "Hi Dabasmita! I saw your portfolio and I'd like to talk about a video project.",
+};
+
 if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
 }
@@ -123,4 +134,75 @@ document.addEventListener('DOMContentLoaded', () => {
     }, observerOptions);
 
     animateElements.forEach(el => observer.observe(el));
+
+    // --- 5. Magic reveal (hover to see the wizard side) ---
+    const canHover = window.matchMedia('(hover: hover)').matches;
+
+    document.querySelectorAll('[data-magic-reveal]').forEach(el => {
+        const setPoint = (e) => {
+            const r = el.getBoundingClientRect();
+            el.style.setProperty('--x', `${e.clientX - r.left}px`);
+            el.style.setProperty('--y', `${e.clientY - r.top}px`);
+        };
+
+        el.addEventListener('pointerenter', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            setPoint(e);
+            el.classList.add('is-revealing');
+        });
+        el.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'mouse') setPoint(e);
+        });
+        el.addEventListener('pointerleave', (e) => {
+            if (e.pointerType === 'mouse') el.classList.remove('is-revealing');
+        });
+
+        // Touch screens: tap to reveal the whole wizard photo, tap again to hide it
+        el.addEventListener('click', (e) => {
+            if (canHover) return;
+            setPoint(e);
+            el.classList.toggle('is-full');
+        });
+    });
+
+    // --- 6. Flip card (photo on front, contact info on back) ---
+    document.querySelectorAll('[data-flip-card]').forEach(card => {
+        const front = card.querySelector('.photo-card-front');
+        const back = card.querySelector('.photo-card-back');
+        const backLinks = back.querySelectorAll('a, button');
+
+        const setFlipped = (flipped) => {
+            card.classList.toggle('is-flipped', flipped);
+            front.setAttribute('aria-hidden', String(flipped));
+            back.setAttribute('aria-hidden', String(!flipped));
+            // Keep keyboard focus on the visible side only
+            backLinks.forEach(a => a.tabIndex = flipped ? 0 : -1);
+            front.querySelectorAll('a, button').forEach(a => a.tabIndex = flipped ? -1 : 0);
+        };
+        setFlipped(false);
+
+        card.querySelectorAll('[data-flip-toggle]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const flipped = !card.classList.contains('is-flipped');
+                setFlipped(flipped);
+                const target = (flipped ? back : front).querySelector('[data-flip-toggle]');
+                setTimeout(() => target && target.focus({ preventScroll: true }), 450);
+            });
+        });
+    });
+
+    // --- 7. WhatsApp links ---
+    const waDigits = CONTACT.whatsappNumber.replace(/\D/g, '');
+    document.querySelectorAll('[data-whatsapp-link]').forEach(link => {
+        if (waDigits) {
+            link.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`;
+        } else {
+            link.addEventListener('click', e => e.preventDefault());
+        }
+    });
+    if (waDigits) {
+        document.querySelectorAll('[data-whatsapp-display]').forEach(el => {
+            el.textContent = `+${waDigits}`;
+        });
+    }
 });
