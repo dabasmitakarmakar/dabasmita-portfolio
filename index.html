@@ -119,43 +119,33 @@
 
                     <!-- [EDITABLE: HERO PHOTO CARD]
                          Front photo: assets/hero-photo.jpg
-                         Wizard photo (revealed on hover): assets/hero-wizard.jpg
+                         Wizard photo (revealed on hover / press-and-hold): assets/hero-wizard.jpg
+                         Clicking or tapping the card flips it to the contact side.
                          Both images must have the same size and framing. -->
                     <div class="hero-card-wrap">
                         <div class="photo-card" data-flip-card>
                             <div class="photo-card-inner">
-                                <div class="photo-card-face photo-card-front">
+                                <div class="photo-card-face photo-card-front" role="button" tabindex="0"
+                                    aria-label="Flip the card to see contact info">
                                     <div class="magic-reveal" data-magic-reveal>
                                         <img class="magic-base" src="assets/hero-photo.jpg"
                                             alt="Dabasmita editing a video" width="818" height="1023">
                                         <img class="magic-hidden" src="assets/hero-wizard.jpg"
                                             alt="Dabasmita's wizard side" width="818" height="1023" aria-hidden="true">
-                                        <span class="magic-hint"><i class="ph ph-sparkle"></i> <span
-                                                class="hint-desktop">Hover</span><span class="hint-touch">Tap</span> to
-                                            reveal my wizard side</span>
                                     </div>
                                     <div class="photo-card-caption">
                                         <span class="caption-name">Dabasmita</span>
-                                        <span class="caption-meta">Video Editor · 24fps</span>
                                     </div>
-                                    <button class="flip-btn" type="button" data-flip-toggle
-                                        aria-label="Flip the card to see contact info">
-                                        <i class="ph ph-arrows-clockwise"></i> Flip for contact
-                                    </button>
                                 </div>
 
                                 <div class="photo-card-face photo-card-back" aria-hidden="true">
                                     <div class="contact-back">
-                                        <span class="contact-kicker">Let&rsquo;s make something magical</span>
+                                        <span class="contact-kicker">Let&rsquo;s make something worth watching</span>
                                         <h3 class="contact-title">Get in touch</h3>
 
-                                        <a class="contact-row contact-whatsapp" data-whatsapp-link href="#"
+                                        <a class="btn contact-whatsapp" data-whatsapp-link href="#"
                                             target="_blank" rel="noopener noreferrer">
-                                            <i class="ph-fill ph-whatsapp-logo"></i>
-                                            <span>
-                                                <small>WhatsApp</small>
-                                                <strong data-whatsapp-display>+880 1XXX-XXXXXX</strong>
-                                            </span>
+                                            <i class="ph-fill ph-whatsapp-logo"></i> Text me on WhatsApp
                                         </a>
                                         <a class="contact-row" href="https://www.instagram.com/dabasmita24fps/"
                                             target="_blank" rel="noopener noreferrer">
@@ -795,9 +785,6 @@
                             style="padding: 0; overflow: hidden;">
                             <img class="magic-base" src="assets/hero-photo.jpg" alt="Dabasmita">
                             <img class="magic-hidden" src="assets/hero-wizard.jpg" alt="" aria-hidden="true">
-                            <span class="magic-hint"><i class="ph ph-sparkle"></i> <span
-                                    class="hint-desktop">Hover</span><span class="hint-touch">Tap</span> to reveal
-                                the magic</span>
                         </div>
                         <!-- [/EDITABLE] -->
                     </div>
