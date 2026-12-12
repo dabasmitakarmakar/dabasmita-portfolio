@@ -4,7 +4,7 @@
 const CONTACT = {
     // WhatsApp number with country code, digits only (e.g. "8801712345678").
     // Leave empty until the real number is added.
-    whatsappNumber: "",
+    whatsappNumber: "8801790357730",
     // Message that is pre-typed when someone opens the chat.
     whatsappMessage: "Hi Dabasmita! I saw your portfolio and I'd like to talk about a video project.",
 };
