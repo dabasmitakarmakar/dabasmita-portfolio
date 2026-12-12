@@ -1,16 +1,3 @@
-// =========================================
-// CONTACT SETTINGS: edit these two lines
-// =========================================
-const CONTACT = {
-    // WhatsApp number with country code, digits only (e.g. "8801712345678").
-    // Leave empty until the real number is added.
-    whatsappNumber: "8801790357730",
-    // Message that is pre-typed when someone opens the chat.
-    whatsappMessage: "Hi Dabasmita! I saw your portfolio and I'd like to talk about a video project.",
-};
-
-window.CONTACT = CONTACT; // shared with assistant.js
-
 if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
 }
@@ -238,13 +225,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- 7. WhatsApp button (the number itself is never shown on the page) ---
-    const waDigits = CONTACT.whatsappNumber.replace(/\D/g, '');
-    document.querySelectorAll('[data-whatsapp-link]').forEach(link => {
-        if (waDigits) {
-            link.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`;
-        } else {
-            link.addEventListener('click', e => e.preventDefault());
-        }
-    });
 });
