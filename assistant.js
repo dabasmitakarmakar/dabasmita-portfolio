@@ -7,16 +7,12 @@
     const BOOK_URL = 'https://calendar.app.google/QCSGcgBmVAa1bjWG8';
     const EMAIL = 'dabasmitakarmakar.01@gmail.com';
     const INSTAGRAM = 'https://www.instagram.com/dabasmita24fps/';
-    const whatsappUrl = () => {
-        const digits = (window.CONTACT && window.CONTACT.whatsappNumber || '').replace(/\D/g, '');
-        const text = (window.CONTACT && window.CONTACT.whatsappMessage) || '';
-        return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}` : BOOK_URL;
-    };
+    const INSTAGRAM_DM = 'https://ig.me/m/dabasmita24fps';
 
     // Buttons that can be attached to an answer
     const ACTIONS = {
         book: () => ({ label: '📞 Book a call', href: BOOK_URL }),
-        whatsapp: () => ({ label: '💬 Text me on WhatsApp', href: whatsappUrl() }),
+        dm: () => ({ label: '💬 Message me on Instagram', href: INSTAGRAM_DM }),
         pricing: () => ({ label: 'See packages', scroll: '#pricing' }),
         work: () => ({ label: 'Watch my work', scroll: '#featured-work' }),
         process: () => ({ label: 'See the process', scroll: '#process' }),
@@ -43,7 +39,7 @@
                 '• <b>Standard:</b> 2 to 4 days per video<br>' +
                 '• <b>Premium:</b> 24 to 72 hours, depending on complexity<br><br>' +
                 'Have a tight deadline? Message me and we can work it out.',
-            actions: ['whatsapp'],
+            actions: ['dm'],
         },
         {
             id: 'services',
@@ -69,7 +65,7 @@
             id: 'footage',
             keys: ['send footage', 'send files', 'upload', 'share files', 'drive', 'dropbox', 'raw', 'file', 'footage'],
             text: 'You can share your footage with a Google Drive, Dropbox or any file-sharing link.',
-            actions: ['whatsapp'],
+            actions: ['dm'],
         },
         {
             id: 'revisions',
@@ -103,14 +99,14 @@
         {
             id: 'book',
             keys: ['book', 'call', 'meeting', 'schedule', 'appointment', 'talk', 'discuss', 'hire', 'work with you', 'work together', 'collab'],
-            text: 'Let\'s talk! Book a free call at a time that suits you, or message me on WhatsApp.',
-            actions: ['book', 'whatsapp'],
+            text: 'Let\'s talk! Book a free call at a time that suits you, or send me a message on Instagram.',
+            actions: ['book', 'dm'],
         },
         {
             id: 'contact',
             keys: ['contact', 'whatsapp', 'email', 'mail', 'reach', 'message', 'dm', 'phone', 'number', 'instagram'],
-            text: 'The fastest way to reach me is WhatsApp. You can also email me or book a call.',
-            actions: ['whatsapp', 'email', 'book'],
+            text: 'The fastest way to reach me is a message on Instagram. You can also email me or book a call.',
+            actions: ['dm', 'email', 'book'],
         },
         {
             id: 'about',
@@ -132,7 +128,7 @@
 
     const FALLBACK = {
         text: 'I\'m not sure about that one, but I\'d love to help! Message me directly and I\'ll get back to you.',
-        actions: ['whatsapp', 'book'],
+        actions: ['dm', 'book'],
     };
 
     const CHIPS = [
