@@ -876,7 +876,7 @@ img, video { max-width: 100%; display: block; }
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
 }
-/* --reveal-size is set from main.js (about 21% of the photo width) */
+/* --reveal-size is set from main.js (about 15% of the photo width) */
 .magic-reveal.is-revealing { --reveal-r: var(--reveal-size, 80px); }
 
 .magic-reveal img {
