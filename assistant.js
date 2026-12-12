@@ -104,7 +104,7 @@
         },
         {
             id: 'contact',
-            keys: ['contact', 'whatsapp', 'email', 'mail', 'reach', 'message', 'dm', 'phone', 'number', 'instagram'],
+            keys: ['contact', 'email', 'mail', 'reach', 'message', 'dm', 'instagram'],
             text: 'The fastest way to reach me is a message on Instagram. You can also email me or book a call.',
             actions: ['dm', 'email', 'book'],
         },
