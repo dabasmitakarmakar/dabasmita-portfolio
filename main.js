@@ -147,6 +147,11 @@ document.addEventListener('DOMContentLoaded', () => {
             el.style.setProperty('--x', `${e.clientX - r.left}px`);
             el.style.setProperty('--y', `${e.clientY - r.top}px`);
         };
+        // Spot size scales with the photo so it looks the same on every screen
+        const setSize = () => el.style.setProperty('--reveal-size', `${Math.round(el.clientWidth * 0.21)}px`);
+        setSize();
+        window.addEventListener('resize', setSize);
+
         const stopHold = () => {
             clearTimeout(holdTimer);
             if (holding) {

@@ -876,8 +876,8 @@ img, video { max-width: 100%; display: block; }
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
 }
-.magic-reveal.is-revealing { --reveal-r: 120px; }
-.magic-reveal.is-full { --reveal-r: 1400px; transition-duration: 0.9s; }
+/* --reveal-size is set from main.js (about 21% of the photo width) */
+.magic-reveal.is-revealing { --reveal-r: var(--reveal-size, 80px); }
 
 .magic-reveal img {
     position: absolute;
@@ -890,22 +890,23 @@ img, video { max-width: 100%; display: block; }
     -webkit-user-drag: none;
 }
 .magic-hidden {
-    -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--reveal-r) * 0.72), transparent var(--reveal-r));
-    mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--reveal-r) * 0.72), transparent var(--reveal-r));
+    -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--reveal-r) - 1.5px), transparent var(--reveal-r));
+    mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--reveal-r) - 1.5px), transparent var(--reveal-r));
 }
 
-/* Glowing ring that follows the cursor */
+/* Thin red ring around the revealed spot */
 .magic-reveal::after {
     content: "";
     position: absolute;
     left: var(--x);
     top: var(--y);
-    width: calc(var(--reveal-r) * 1.7);
-    height: calc(var(--reveal-r) * 1.7);
+    width: calc(var(--reveal-r) * 2);
+    height: calc(var(--reveal-r) * 2);
     transform: translate(-50%, -50%);
     border-radius: 50%;
     pointer-events: none;
-    box-shadow: 0 0 30px 6px rgba(255, 205, 120, 0.35), inset 0 0 30px 4px rgba(255, 205, 120, 0.3);
+    border: 2px solid rgba(229, 9, 20, 0.9);
+    box-shadow: 0 0 18px rgba(229, 9, 20, 0.45), inset 0 0 12px rgba(229, 9, 20, 0.25);
     opacity: 0;
     transition: opacity 0.3s ease;
     z-index: 2;
