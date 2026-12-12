@@ -9,6 +9,8 @@ const CONTACT = {
     whatsappMessage: "Hi Dabasmita! I saw your portfolio and I'd like to talk about a video project.",
 };
 
+window.CONTACT = CONTACT; // shared with assistant.js
+
 if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
 }
