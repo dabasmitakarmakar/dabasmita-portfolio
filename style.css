@@ -899,6 +899,24 @@ img, video { max-width: 100%; display: block; }
 
 
 
+/* Thin red stroke around the revealed spot (no glow, no fill) */
+.magic-reveal::after {
+    content: "";
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: calc(var(--reveal-r) * 2);
+    height: calc(var(--reveal-r) * 2);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid #E50914;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 2;
+}
+.magic-reveal.has-wizard.is-revealing::after { opacity: 1; }
+
 /* About photo uses the same effect */
 .about-image .magic-reveal { aspect-ratio: 4 / 5; }
 
