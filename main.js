@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Spot size scales with the photo so it looks the same on every screen
-        const setSize = () => el.style.setProperty('--reveal-size', `${Math.round(el.clientWidth * 0.21)}px`);
+        const setSize = () => el.style.setProperty('--reveal-size', `${Math.round(el.clientWidth * 0.15)}px`);
         setSize();
         window.addEventListener('resize', setSize);
 
