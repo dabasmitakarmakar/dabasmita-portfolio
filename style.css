@@ -889,29 +889,14 @@ img, video { max-width: 100%; display: block; }
     user-select: none;
     -webkit-user-drag: none;
 }
+/* The wizard layer only shows once its image has loaded (main.js adds .has-wizard) */
+.magic-hidden { display: none; }
+.magic-reveal.has-wizard .magic-hidden { display: block; }
 .magic-hidden {
     -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--reveal-r) - 1.5px), transparent var(--reveal-r));
     mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--reveal-r) - 1.5px), transparent var(--reveal-r));
 }
 
-/* Thin red ring around the revealed spot */
-.magic-reveal::after {
-    content: "";
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: calc(var(--reveal-r) * 2);
-    height: calc(var(--reveal-r) * 2);
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    pointer-events: none;
-    border: 2px solid rgba(229, 9, 20, 0.9);
-    box-shadow: 0 0 18px rgba(229, 9, 20, 0.45), inset 0 0 12px rgba(229, 9, 20, 0.25);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: 2;
-}
-.magic-reveal.is-revealing::after { opacity: 1; }
 
 
 /* About photo uses the same effect */
