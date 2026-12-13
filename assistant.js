@@ -6,8 +6,8 @@
 (function () {
     const BOOK_URL = 'https://calendar.app.google/QCSGcgBmVAa1bjWG8';
     const EMAIL = 'dabasmitakarmakar.01@gmail.com';
-    const INSTAGRAM = 'https://www.instagram.com/dabasmita24fps/';
-    const INSTAGRAM_DM = 'https://ig.me/m/dabasmita24fps';
+    const INSTAGRAM = 'https://www.instagram.com/dabasmitaedits/';
+    const INSTAGRAM_DM = 'https://ig.me/m/dabasmitaedits';
 
     // Buttons that can be attached to an answer
     const ACTIONS = {
